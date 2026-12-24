@@ -38,7 +38,7 @@ pip install pandas numpy scikit-learn matplotlib seaborn
 
 **Usage**
 
-1. Open a terminal in the repository folder.
+1. Open a terminal in the `Classification` folder.
 2. Run the script:
 
 ```bash
@@ -52,7 +52,7 @@ The script will train the models, save the best model as `best_classification_mo
 
 **Example with `Heart_Disease_Prediction.csv`**
 
-If you have `Heart_Disease_Prediction.csv` in the same folder, run:
+`Heart_Disease_Prediction.csv` is included in this folder. Run:
 
 ```bash
 python classification.py
@@ -61,7 +61,7 @@ python classification.py
 Then enter:
 
 - CSV file path: `Heart_Disease_Prediction.csv`
-- target column name: (e.g. `target` or the column name representing the diagnosis in your dataset)
+- target column name: `Heart Disease` (column names are case-sensitive)
 
 The script will automatically detect numeric and categorical features, train models, and save the best one.
 

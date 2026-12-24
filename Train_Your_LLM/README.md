@@ -31,7 +31,7 @@ This project demonstrates:
 
 - Python 3.8+
 - GPU recommended (CUDA support for faster training)
-- Weights & Biases account (optional, for experiment tracking)
+- Weights & Biases account for experiment tracking. To run without one, set the environment variable `WANDB_MODE=offline` before you start Jupyter
 
 ### Setup
 
@@ -46,57 +46,56 @@ This project demonstrates:
 
 ### Execution Steps
 
-**Cell 1-2**: Install and verify dependencies
+The notebook is divided into these sections:
 
-**Cell 3-4**: Import all required packages
+**Setup** (first three cells): Install and import the dependencies
 
-**Cell 5-6**: Load WikiText-2 dataset
-- Downloads and prepares the training/validation splits
-- Prints sample training data
+**Data**: Load the WikiText-2 dataset
+- Downloads the training and validation splits
+- Prints the training set size and a sample
 
-**Cell 7-9**: Build and train the ByteLevelBPE tokenizer
-- Creates vocabulary of 30,000 tokens
-- Saves tokenizer to `tokenizer/` directory
+**Building a Tokenizer**: Train the ByteLevelBPE tokenizer
+- Creates a vocabulary of 30,000 tokens
+- Saves the tokenizer to the `tokenizer/` directory
 
-**Cell 10-11**: Process and tokenize the entire dataset
-- Pads sequences to max_length=128 tokens
+**Processing the Dataset**: Tokenize the entire dataset
+- Pads and truncates sequences to `max_length=128` tokens
 - Converts to PyTorch format
 
-**Cell 12-15**: Define model architecture
+**Model Architecture**: Define and create the model
 - `AttentionHead`: Single attention head
 - `MultiHeadAttention`: Combines multiple heads
 - `FeedForward`: MLP sublayer
 - `TransformerBlock`: Combines attention + feedforward with residuals
 - `SimpleLLM`: Full model with embedding layers
-
-**Cell 16-17**: Instantiate model and check parameter count
 - Default config: 256 hidden size, 4 layers, 4 attention heads
-- Adjust hyperparameters here for different model sizes
 
-**Cell 18-19**: Train the model
-- Trains for 5 epochs on training data
+**Training Your LLM**: Train the model
+- Trains for 5 epochs on the training data
 - Logs metrics to Weights & Biases
-- Saves checkpoint after each epoch
-- Final model saved as `simple_llm_final.pt`
+- Saves a checkpoint after each epoch
+- Saves the final model as `simple_llm_final.pt`
 
-**Cell 20-21**: Evaluate on validation set
+**Evaluation and Fine-Tuning**: Evaluate on the validation set
 - Calculates perplexity (lower is better)
-- Logs to wandb
+- Logs to Weights & Biases
 
-**Cell 22-23**: Generate text from prompts
+**Text Generation**: Generate text from prompts
 - Uses temperature control (higher = more random)
-- Top-k sampling to reduce unlikely tokens
-- Prevents repetition by suppressing previously seen tokens
+- Uses top-k sampling to drop unlikely tokens
+- Applies a repetition penalty to tokens already seen
 
 ## What Output to Expect
 
+These numbers come from the run saved in `llm.ipynb`. Yours will differ slightly because no random seed is set.
+
 ### Training Phase
 ```
-Epoch 1: loss: 5.2345
-Epoch 2: loss: 4.1234
-Epoch 3: loss: 3.5678
-Epoch 4: loss: 3.2345
-Epoch 5: loss: 3.0123
+Epoch 1 loss: 6.4358
+Epoch 2 loss: 5.6403
+Epoch 3 loss: 5.2342
+Epoch 4 loss: 4.9229
+Epoch 5 loss: 4.6704
 ```
 
 **Checkpoint files created**:
@@ -107,21 +106,22 @@ Epoch 5: loss: 3.0123
 
 ### Evaluation Phase
 ```
-Validation perplexity: 45.23
+Validation perplexity: 226.31
 ```
 
 Perplexity measures how well the model predicts the next token. Lower values indicate better performance.
 
 ### Generated Text Example
 ```
-Prompt: "welcome to the world"
-Generated: "welcome to the world of technology and innovation, the most important thing is to understand 
-the world and how it works. The world is a complex system that requires careful analysis..."
+Prompt: welcome to the world
+Generated: welcome to the world have a stay @-@ team in 2008 , was introduced by English University , the first @-@ year @-@ old school and other clubs in 2010 for an international club named the National League Cup at New York City ...
 ```
+
+The model picks up the style of Wikipedia text, but the sentences don't make sense. That is expected for a small model trained on a small dataset. The `@-@` marks come from the formatting of WikiText-2.
 
 ### Model Information
 ```
-Model parameters: 2,571,264
+Model parameters: 9821696
 ```
 
 ## How to Use the Output
@@ -138,16 +138,17 @@ model.eval()
 **For inference/generation**:
 ```python
 prompt = "Your prompt here"
-generated_text = generate_text(model, tokenizer, prompt, max_length=200)
+generated_text = generate_text(model, tokenizer, prompt, max_length=100)
 print(generated_text)
 ```
 
 ### Text Generation Parameters
 
 Adjust these in the `generate_text()` call:
-- `max_length`: Number of tokens to generate (default: 100)
-- `temperature`: Controls randomness (0.5 = deterministic, 1.0 = normal, 2.0 = very random)
-- `top_k`: Number of top candidates to sample from (50 recommended)
+- `max_length`: Number of new tokens to generate (default: 100). The prompt and new tokens together must fit in 128 tokens, the model's `max_position_embeddings`
+- `temperature`: Controls randomness (0.5 = more predictable, 1.0 = normal, 2.0 = very random)
+
+The number of top candidates to sample from is set by `top_k = 50` inside the `generate_text()` function.
 
 **Examples**:
 ```python
@@ -155,7 +156,7 @@ Adjust these in the `generate_text()` call:
 generate_text(model, tokenizer, "The future of AI", max_length=100, temperature=0.7)
 
 # Creative, diverse output
-generate_text(model, tokenizer, "Once upon a time", max_length=150, temperature=1.5)
+generate_text(model, tokenizer, "Once upon a time", max_length=100, temperature=1.5)
 ```
 
 ### Weights & Biases Dashboard
@@ -180,7 +181,7 @@ optimizer = AdamW(model.parameters(), lr=1e-5)
 
 ## Configuration & Customization
 
-Edit these parameters in Cell 17 to experiment:
+Edit these parameters in the cell that creates `GPTConfig`, at the end of the Model Architecture section:
 
 ```python
 config = GPTConfig(
@@ -199,7 +200,7 @@ config = GPTConfig(
 
 ## Troubleshooting
 
-**Out of memory errors**: Reduce `hidden_size`, `intermediate_size`, or batch size (16 in Cell 18)
+**Out of memory errors**: Reduce `hidden_size`, `intermediate_size`, or batch size (`batch_size=16` in the training cell)
 
 **Slow training**: Ensure CUDA is available (`torch.cuda.is_available()` should return True)
 

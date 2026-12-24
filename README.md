@@ -1,242 +1,196 @@
-# PROJECT PROMETHEUS
+<div align="center">
 
-> Bringing the fire of AI to everyone.
+<img src="assets/banner.svg" alt="Project Prometheus: bringing the fire of AI to everyone" width="100%">
 
-PROJECT PROMETHEUS is an open-source initiative dedicated to making AI training, research, and development accessible to anyone with a computer.
+<br><br>
 
-We believe advanced AI should not be limited to large corporations, well-funded laboratories, or specialized institutions. Knowledge, tools, and research should be available to everyone.
+[![License: MIT](https://img.shields.io/badge/License-MIT-e5391c?style=flat-square)](LICENSE)
+![Python 3](https://img.shields.io/badge/Python-3-ff7a1a?style=flat-square&logo=python&logoColor=white)
+![Projects: 6](https://img.shields.io/badge/Projects-6-ffb02e?style=flat-square)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-e5391c?style=flat-square)](#-contributing)
 
-Our goal is simple:
+**Small, readable AI projects you can run, take apart and learn from.**
 
-**Build AI in public. Share knowledge freely. Empower anyone to learn, experiment, and contribute.**
+[Projects](#-projects) · [Quick start](#-quick-start) · [Results](#-results) · [Learning path](#-learning-path) · [Contributing](#-contributing)
 
----
-
-## Vision
-
-Modern AI development is increasingly concentrated in a small number of organizations with massive computational resources.
-
-PROJECT PROMETHEUS exists to help reverse that trend by providing:
-
-* Open-source training code
-* Reproducible experiments
-* Educational resources
-* Research implementations
-* Model development tooling
-* Community-driven collaboration
-
-We want to make it easier for students, independent researchers, hobbyists, and developers to understand how modern AI systems are built.
+</div>
 
 ---
 
-## Mission
+PROJECT PROMETHEUS is an open-source collection of AI and machine learning projects for students, hobbyists and developers. Each folder stands on its own, from classic models on a CSV file to a GPT-style language model built from scratch.
 
-PROJECT PROMETHEUS aims to:
+## 🔥 Projects
 
-* Democratize AI development
-* Publish reproducible research
-* Build open training infrastructure
-* Encourage community collaboration
-* Lower the barrier to entry for AI research
-* Promote transparency in model development
+| Project | What you'll learn | Built with | Runs on |
+|:--|:--|:--|:--|
+| 📈 **[Regression](Regression/)** | Compare 5 models that predict a number, such as a house price | scikit-learn | CPU |
+| 🩺 **[Classification](Classification/)** | Compare 4 models that predict a category, such as heart disease | scikit-learn | CPU |
+| 🧠 **[Neural Network From Scratch](Neural_Network_From_Scratch/)** | Write backpropagation and the Adam optimizer by hand | NumPy | CPU |
+| 🔎 **[Basic RAG](RAG_Basic/)** | Answer questions from your own text with a local model | Ollama | CPU or GPU |
+| 🎯 **[Fine-Tuning](Finetune/)** | Adapt GPT-2 to a new dataset, then chat with it | Transformers | GPU recommended |
+| 🏗️ **[Train Your LLM](Train_Your_LLM/)** | Build a tokenizer and a GPT-style model, then train it | PyTorch | GPU recommended |
 
----
+## ⚡ Quick start
 
-## Core Principles
+Get the code:
 
-### Open by Default
-
-Whenever possible, code, experiments, and research should be public.
-
-### Learn by Building
-
-The best way to understand AI is to build it.
-
-### Reproducibility Matters
-
-Claims should be verifiable.
-
-Experiments should be repeatable.
-
-Results should be transparent.
-
-### Community First
-
-Great ideas can come from anywhere.
-
-Contributions are welcome regardless of experience level.
-
-### Accessible AI
-
-Advanced AI development should not require access to a hyperscale datacenter.
-
----
-
-## What We Build
-
-PROJECT PROMETHEUS may include:
-
-### Training Systems
-
-Tools, scripts, and implementations for training language models.
-
-### Fine-Tuning Workflows
-
-Methods for adapting existing models to specific tasks.
-
-### Evaluation Frameworks
-
-Benchmarks and testing infrastructure.
-
-### Datasets
-
-Open tools for data preparation, cleaning, and processing.
-
-### Research Experiments
-
-Reproductions, investigations, and novel ideas explored in public.
-
-### Educational Resources
-
-Guides, tutorials, technical notes, and documentation.
-
----
-
-## Repository Structure
-
-This organization may contain multiple repositories focused on different aspects of AI development.
-
-Examples:
-
-```text
-prometheus-core
-prometheus-train
-prometheus-evals
-prometheus-datasets
-prometheus-inference
-prometheus-research
+```bash
+git clone https://github.com/Debkumar-Baksi/PROJECT_PROMETHEUS.git
+cd PROJECT_PROMETHEUS
 ```
 
-Each repository is independently maintained and documented.
+New here? Start with the neural network. It needs no GPU, no account and no dataset download:
 
----
+```bash
+cd Neural_Network_From_Scratch
+pip install -r requirements.txt
+python neural_network.py
+```
 
-## Who Is This For?
+<details>
+<summary><b>📈 Regression</b></summary>
+<br>
 
-PROJECT PROMETHEUS is for:
+```bash
+cd Regression
+pip install pandas numpy scikit-learn matplotlib seaborn
+python Regression.py
+```
 
-* Students
-* Developers
-* Researchers
-* Engineers
-* Open-source contributors
-* AI enthusiasts
-* Curious learners
+When asked, enter `Housing.csv` as the file and `price` as the target column.
 
-You do not need a PhD.
+</details>
 
-You do not need access to expensive hardware.
+<details>
+<summary><b>🩺 Classification</b></summary>
+<br>
 
-You do not need permission to start learning.
+```bash
+cd Classification
+pip install pandas numpy scikit-learn matplotlib seaborn
+python classification.py
+```
 
----
+When asked, enter `Heart_Disease_Prediction.csv` as the file and `Heart Disease` as the target column.
 
-## Contributing
+</details>
 
-Contributions of all sizes are welcome.
+<details>
+<summary><b>🔎 Basic RAG</b></summary>
+<br>
 
-You can contribute by:
+Needs Python 3.12 or newer, and [Ollama](https://ollama.com) installed and running.
 
-* Writing code
-* Improving documentation
-* Reporting bugs
-* Reviewing pull requests
-* Testing experiments
-* Creating tutorials
-* Sharing feedback
+```bash
+cd RAG_Basic
+pip install ollama
+ollama pull all-minilm:latest
+ollama pull ibm/granite3.1-moe:1b
+python rag.py
+```
 
-To contribute:
+The sample data is a list of cat facts. Replace `data.txt` with your own text, one fact per line.
 
-1. Fork the repository
-2. Create a new branch
-3. Make your changes
-4. Submit a pull request
+</details>
 
-Please keep discussions constructive and respectful.
+<details>
+<summary><b>🎯 Fine-Tuning</b></summary>
+<br>
 
----
+```bash
+cd Finetune
+pip install torch transformers datasets accelerate
+python finetune.py
+```
 
-## Development Philosophy
+The model and dataset are set near the top of `finetune.py`. Type `exit` to leave the chat.
 
-PROJECT PROMETHEUS values:
+</details>
 
-* Simplicity over unnecessary complexity
-* Transparency over opacity
-* Education over gatekeeping
-* Collaboration over competition
+<details>
+<summary><b>🏗️ Train Your LLM</b></summary>
+<br>
 
-We are not trying to build closed systems.
+```bash
+cd Train_Your_LLM
+pip install notebook torch numpy transformers datasets tokenizers wandb tqdm matplotlib
+jupyter notebook llm.ipynb
+```
 
-We are trying to help more people understand and participate in AI development.
+Run the cells from top to bottom. The notebook logs to [Weights & Biases](https://wandb.ai). To run it without an account, set the environment variable `WANDB_MODE=offline` before you start Jupyter.
 
----
+</details>
 
-## Why "Prometheus"?
+## 📊 Results
 
-In Greek mythology, Prometheus brought fire to humanity.
+These come from the runs saved in this repository.
 
-Fire represented knowledge, technology, and progress.
+| Project | Result |
+|:--|:--|
+| Classification | 85.2% test accuracy on heart disease (54 patients) |
+| Neural Network From Scratch | 97.8% test accuracy on handwritten digits (270 images) |
+| Train Your LLM | Validation perplexity of 226 after 5 epochs, with 9.8M parameters |
 
-PROJECT PROMETHEUS embraces the same idea:
+<div align="center">
+<table>
+<tr>
+<td align="center" width="50%"><img src="Neural_Network_From_Scratch/neural_network_plots/sample_predictions.png" alt="Ten handwritten digits with the predicted and true labels"><br><sub><b>Neural network:</b> digit predictions</sub></td>
+<td align="center" width="50%"><img src="Regression/regression_plots/actual_vs_predicted.png" alt="Scatter plot of actual and predicted house prices"><br><sub><b>Regression:</b> actual and predicted house prices</sub></td>
+</tr>
+</table>
+</div>
 
-> The fire of AI should belong to everyone.
+> [!NOTE]
+> These are learning projects. The heart disease model is not medical advice, and the language model is far too small to be a useful assistant.
 
----
+## 🧭 Learning path
 
-## Roadmap
+```mermaid
+flowchart LR
+    A[Regression] --> B[Classification]
+    B --> C[Neural Network<br>From Scratch]
+    C --> D[Train Your LLM]
+    D --> E[Fine-Tuning]
+    E --> F[Basic RAG]
+```
 
-Current areas of interest include:
+Follow it in order, or jump to whatever interests you. No project depends on another.
 
-* Open training pipelines
-* Efficient fine-tuning
-* Evaluation systems
-* Dataset tooling
-* Reproducible experiments
-* AI education resources
+## 🤝 Contributing
 
-Roadmaps will evolve as the project grows.
+Contributions of every size are welcome: code, documentation, bug reports, tutorials and ideas.
 
----
+1. Fork the repository.
+2. Create a branch: `git checkout -b my-change`
+3. Make your changes.
+4. Open a pull request.
 
-## Community
+**Adding a project?** Give it its own folder with a README, list what it needs to run, and only report results from real runs.
 
-Development happens in public.
+Found a bug or have an idea? [Open an issue](https://github.com/Debkumar-Baksi/PROJECT_PROMETHEUS/issues).
 
-GitHub:
-https://github.com/Debkumar-Baksi/PROJECT_PROMETHEUS
+## 💡 Principles
 
-Discussions, issues, and pull requests are the best places to get involved.
+- **Open by default.** Code, experiments and results are public.
+- **Learn by building.** The best way to understand AI is to build it.
+- **Reproducible.** Others should be able to run it and check the claims.
+- **Accessible.** You don't need a PhD or a data center to start.
 
----
+<details>
+<summary><b>Why "Prometheus"?</b></summary>
+<br>
 
-## License
+In Greek mythology, Prometheus stole fire from the gods and gave it to humanity. Fire stood for knowledge, technology and progress. This project has the same idea: the fire of AI should belong to everyone.
 
-This project is open source.
+</details>
 
-Individual repositories may use different licenses depending on their goals and dependencies.
+## 📄 License
 
-Refer to each repository's LICENSE file for details.
+Released under the [MIT License](LICENSE).
 
----
+<div align="center">
+<br>
 
-## Final Words
+**If this helped you learn something, consider giving it a ⭐**
 
-AI should be understandable.
-
-AI should be reproducible.
-
-AI should be accessible.
-
-AI should be built by everyone.
-
-**PROJECT PROMETHEUS — Bringing the fire of AI to everyone.**
+</div>

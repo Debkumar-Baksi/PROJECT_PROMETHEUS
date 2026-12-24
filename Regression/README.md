@@ -40,7 +40,7 @@ pip install pandas numpy scikit-learn matplotlib seaborn
 
 ## Usage
 
-1. Open a terminal in the repository folder.
+1. Open a terminal in the `Regression` folder.
 2. Run the script:
 
 ```bash
@@ -54,7 +54,7 @@ The script will train models, save the best model as `best_regression_model_<Mod
 
 ## Example with `Housing.csv`
 
-If you have a `Housing.csv` dataset in the same folder, run:
+`Housing.csv` is included in this folder. Run:
 
 ```bash
 python Regression.py
@@ -63,7 +63,7 @@ python Regression.py
 Then enter:
 
 - CSV file path: `Housing.csv`
-- target column name: for example, `Price` or whichever column represents the regression target in your dataset
+- target column name: `price` (column names are case-sensitive)
 
 The script will automatically detect numeric and categorical features, train the models, and save the best one.
 

@@ -16,22 +16,19 @@ This repository contains a fine-tuning script (`finetune.py`) that loads a pre-t
 
 **Requirements**
 
-- Python 3.8+
+- Python 3 (a version supported by current PyTorch and Transformers)
 - torch
 - transformers
 - datasets
+- accelerate (needed by `Trainer`)
 
 Install dependencies with pip:
 
 ```bash
-pip install torch transformers datasets
+pip install torch transformers datasets accelerate
 ```
 
-For GPU acceleration (optional but recommended):
-
-```bash
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
-```
+For GPU training, install the PyTorch build that matches your CUDA version. The [PyTorch install page](https://pytorch.org/get-started/locally/) gives the right command.
 
 **Usage**
 
@@ -59,28 +56,29 @@ python finetune.py
 **Example**
 
 ```
-You: What is machine learning?
-AI: Machine learning is a subset of artificial intelligence that enables systems to learn and improve from experience without being explicitly programmed...
+You: What do you like to do?
+AI: <the model's reply>
 
 You: exit
 ```
 
+GPT-2 is a small model, so expect short, simple replies that are often wrong.
+
 **Output files**
 
 - `./my_model/` — Directory containing the fine-tuned model and tokenizer
-  - `pytorch_model.bin` — Fine-tuned model weights
+  - `model.safetensors` — Fine-tuned model weights
   - `config.json` — Model configuration
   - `tokenizer.json` — Tokenizer vocabulary and merging rules
-  - `training_args.bin` — Training configuration
-  - `trainer_state.json` — Training state information
+  - `checkpoint-<step>/` — Checkpoint saved at the end of the epoch, including the training state
 
 **Notes**
 
-- **GPU vs CPU**: The script automatically uses CUDA if available. Training on CPU will be significantly slower. For the default GPT-2 model, training takes a few minutes on GPU.
+- **GPU vs CPU**: The script automatically uses CUDA if available. Training on CPU will be significantly slower. Training time depends on your hardware and the size of the dataset.
 - **Model Customization**: Change the `MODEL` variable to fine-tune different pre-trained models (e.g., Llama 2, Mistral, Falcon).
-- **Dataset Customization**: The script uses the "starhopp3r/TinyChat" dataset by default. Replace it with any Hugging Face text dataset (e.g., `"wikitext"`, `"openwebtext"`, `"cerebras/SlimPajama-627B"`).
+- **Dataset Customization**: The script uses the "starhopp3r/TinyChat" dataset by default. A replacement needs a `train` split and a `text` column. Some datasets also need a configuration name, for example `load_dataset("wikitext", "wikitext-2-raw-v1")`.
 - **Batch Size & Epochs**: Adjust `per_device_train_batch_size` and `num_train_epochs` in the `TrainingArguments` based on your GPU memory and desired training duration.
-- **Max Length**: The tokenizer truncates sequences to 1024 tokens. Adjust `max_length=1024` in the `tokenize()` function for longer or shorter sequences.
+- **Max Length**: The tokenizer truncates sequences to 1024 tokens. Adjust `max_length=1024` in the `tokenize()` function for shorter sequences. 1024 is the most GPT-2 supports.
 - **Generation Parameters**:
   - `max_new_tokens=100` — Maximum length of generated text
   - `temperature=0.7` — Controls randomness (higher = more diverse, lower = more deterministic)
