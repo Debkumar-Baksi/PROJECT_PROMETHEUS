@@ -2,6 +2,7 @@ import os
 
 import numpy as np
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
@@ -121,9 +122,9 @@ class Adam:
         self.t += 1
         for p, g, m, v in zip(self.params, grads, self.m, self.v):
             m[...] = self.beta1 * m + (1 - self.beta1) * g
-            v[...] = self.beta2 * v + (1 - self.beta2) * g ** 2
-            m_hat = m / (1 - self.beta1 ** self.t)
-            v_hat = v / (1 - self.beta2 ** self.t)
+            v[...] = self.beta2 * v + (1 - self.beta2) * g**2
+            m_hat = m / (1 - self.beta1**self.t)
+            v_hat = v / (1 - self.beta2**self.t)
             if p.ndim > 1:  # decay weights, not biases
                 p -= self.lr * self.weight_decay * p
             p -= self.lr * m_hat / (np.sqrt(v_hat) + 1e-8)
@@ -171,7 +172,7 @@ def train(model, x_train, y_train, x_val, y_val):
     for epoch in range(1, EPOCHS + 1):
         order = rng.permutation(len(x_train))
         for start in range(0, len(order), BATCH_SIZE):
-            batch = order[start:start + BATCH_SIZE]
+            batch = order[start : start + BATCH_SIZE]
             _, grad = cross_entropy(model.forward(x_train[batch]), y_train[batch])
             model.backward(grad)
             optimizer.step(model.grads())
@@ -230,8 +231,9 @@ def save_plots(history, x_test, y_test, preds):
     fig, axes = plt.subplots(2, 5, figsize=(10, 5))
     for ax, image, label, pred in zip(axes.flat, x_test, y_test, preds):
         ax.imshow(image.reshape(8, 8), cmap="gray_r")
-        ax.set_title(f"Pred {pred} / True {label}",
-                     color="green" if pred == label else "red")
+        ax.set_title(
+            f"Pred {pred} / True {label}", color="green" if pred == label else "red"
+        )
         ax.axis("off")
     fig.tight_layout()
     fig.savefig(os.path.join(PLOT_DIR, "sample_predictions.png"))

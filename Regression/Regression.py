@@ -11,11 +11,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from sklearn.linear_model import LinearRegression, Ridge, Lasso
 from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
-from sklearn.metrics import (
-    r2_score,
-    mean_absolute_error,
-    mean_squared_error
-)
+from sklearn.metrics import r2_score, mean_absolute_error, mean_squared_error
 
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -26,7 +22,7 @@ df = pd.read_csv(file_path)
 
 print("\nAvailable Columns:")
 for i, col in enumerate(df.columns):
-    print(f"{i+1}. {col}")
+    print(f"{i + 1}. {col}")
 
 target_column = input("\nEnter target column name: ")
 
@@ -37,11 +33,11 @@ X = df.drop(columns=[target_column])
 y = df[target_column]
 
 numeric_features = X.select_dtypes(
-    include=['int64', 'float64', 'int32', 'float32']
+    include=["int64", "float64", "int32", "float32"]
 ).columns.tolist()
 
 categorical_features = X.select_dtypes(
-    include=['object', 'category', 'bool']
+    include=["object", "category", "bool"]
 ).columns.tolist()
 
 print("\nDetected Numeric Features:")
@@ -50,39 +46,34 @@ print(numeric_features)
 print("\nDetected Categorical Features:")
 print(categorical_features)
 
-numeric_transformer = Pipeline([
-    ('imputer', SimpleImputer(strategy='median')),
-    ('scaler', StandardScaler())
-])
+numeric_transformer = Pipeline(
+    [("imputer", SimpleImputer(strategy="median")), ("scaler", StandardScaler())]
+)
 
-categorical_transformer = Pipeline([
-    ('imputer', SimpleImputer(strategy='most_frequent')),
-    ('encoder', OneHotEncoder(handle_unknown='ignore'))
-])
+categorical_transformer = Pipeline(
+    [
+        ("imputer", SimpleImputer(strategy="most_frequent")),
+        ("encoder", OneHotEncoder(handle_unknown="ignore")),
+    ]
+)
 
-preprocessor = ColumnTransformer([
-    ('num', numeric_transformer, numeric_features),
-    ('cat', categorical_transformer, categorical_features)
-])
+preprocessor = ColumnTransformer(
+    [
+        ("num", numeric_transformer, numeric_features),
+        ("cat", categorical_transformer, categorical_features),
+    ]
+)
 
 X_train, X_test, y_train, y_test = train_test_split(
-    X,
-    y,
-    test_size=0.2,
-    random_state=42
+    X, y, test_size=0.2, random_state=42
 )
 
 models = {
     "LinearRegression": LinearRegression(),
     "Ridge": Ridge(),
     "Lasso": Lasso(),
-    "RandomForest": RandomForestRegressor(
-        n_estimators=200,
-        random_state=42
-    ),
-    "GradientBoosting": GradientBoostingRegressor(
-        random_state=42
-    )
+    "RandomForest": RandomForestRegressor(n_estimators=200, random_state=42),
+    "GradientBoosting": GradientBoostingRegressor(random_state=42),
 }
 
 best_model = None
@@ -94,11 +85,7 @@ results = []
 print("\nTraining models...\n")
 
 for name, model in models.items():
-
-    pipeline = Pipeline([
-        ('preprocessor', preprocessor),
-        ('model', model)
-    ])
+    pipeline = Pipeline([("preprocessor", preprocessor), ("model", model)])
 
     pipeline.fit(X_train, y_train)
 
@@ -153,20 +140,14 @@ plt.scatter(y_test, predictions, alpha=0.6)
 min_val = min(y_test.min(), predictions.min())
 max_val = max(y_test.max(), predictions.max())
 
-plt.plot(
-    [min_val, max_val],
-    [min_val, max_val],
-    'r--'
-)
+plt.plot([min_val, max_val], [min_val, max_val], "r--")
 
 plt.xlabel("Actual")
 plt.ylabel("Predicted")
 plt.title("Actual vs Predicted")
 
 plt.tight_layout()
-plt.savefig(
-    os.path.join(plot_dir, "actual_vs_predicted.png")
-)
+plt.savefig(os.path.join(plot_dir, "actual_vs_predicted.png"))
 plt.close()
 
 residuals = y_test - predictions
@@ -178,61 +159,39 @@ plt.title("Residual Distribution")
 plt.xlabel("Residual")
 
 plt.tight_layout()
-plt.savefig(
-    os.path.join(plot_dir, "residual_distribution.png")
-)
+plt.savefig(os.path.join(plot_dir, "residual_distribution.png"))
 plt.close()
 
 plt.figure(figsize=(8, 6))
 
-plt.scatter(
-    predictions,
-    residuals,
-    alpha=0.6
-)
+plt.scatter(predictions, residuals, alpha=0.6)
 
-plt.axhline(
-    y=0,
-    linestyle='--'
-)
+plt.axhline(y=0, linestyle="--")
 
 plt.xlabel("Predicted")
 plt.ylabel("Residuals")
 plt.title("Residuals vs Predictions")
 
 plt.tight_layout()
-plt.savefig(
-    os.path.join(plot_dir, "residuals_vs_predictions.png")
-)
+plt.savefig(os.path.join(plot_dir, "residuals_vs_predictions.png"))
 plt.close()
 
-results_df = pd.DataFrame(
-    results,
-    columns=["Model", "R2", "MAE", "RMSE"]
-)
+results_df = pd.DataFrame(results, columns=["Model", "R2", "MAE", "RMSE"])
 
 plt.figure(figsize=(10, 6))
 
-sns.barplot(
-    data=results_df,
-    x="Model",
-    y="R2"
-)
+sns.barplot(data=results_df, x="Model", y="R2")
 
 plt.title("Model Comparison (R²)")
 plt.xticks(rotation=20)
 
 plt.tight_layout()
-plt.savefig(
-    os.path.join(plot_dir, "model_comparison.png")
-)
+plt.savefig(os.path.join(plot_dir, "model_comparison.png"))
 plt.close()
 
 print(f"\nPlots saved in folder: {plot_dir}")
 
-sample_prediction = loaded_model.predict(
-    X.iloc[:5]
-)
+sample_prediction = loaded_model.predict(X.iloc[:5])
 
 print("\nSample Predictions:")
 print(sample_prediction)
