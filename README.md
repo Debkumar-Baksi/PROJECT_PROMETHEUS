@@ -7,30 +7,34 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-e5391c?style=flat-square)](LICENSE)
 ![Python 3](https://img.shields.io/badge/Python-3-ff7a1a?style=flat-square&logo=python&logoColor=white)
 ![Projects: 6](https://img.shields.io/badge/Projects-6-ffb02e?style=flat-square)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-e5391c?style=flat-square)](#-contributing)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-e5391c?style=flat-square)](#contributing)
 
 **Small, readable AI projects you can run, take apart and learn from.**
 
-[Projects](#-projects) · [Quick start](#-quick-start) · [Results](#-results) · [Learning path](#-learning-path) · [Contributing](#-contributing)
+[Projects](#projects) · [Quick start](#quick-start) · [Results](#results) · [Documentation](docs/GUIDE.md) · [Learning path](#learning-path) · [Contributing](#contributing)
 
 </div>
 
 ---
 
-PROJECT PROMETHEUS is an open-source collection of AI and machine learning projects for students, hobbyists and developers. Each folder stands on its own, from classic models on a CSV file to a GPT-style language model built from scratch.
+PROJECT PROMETHEUS is an open-source initiative and collection of AI and machine learning projects designed to make AI training, research, and development accessible to anyone with a computer. Each project folder is self-contained, ranging from standard tabular models to a GPT-style language model built from scratch.
 
-## 🔥 Projects
+## Projects
 
 | Project | What you'll learn | Built with | Runs on |
 |:--|:--|:--|:--|
-| 📈 **[Regression](Regression/)** | Compare 5 models that predict a number, such as a house price | scikit-learn | CPU |
-| 🩺 **[Classification](Classification/)** | Compare 4 models that predict a category, such as heart disease | scikit-learn | CPU |
-| 🧠 **[Neural Network From Scratch](Neural_Network_From_Scratch/)** | Write backpropagation and the Adam optimizer by hand | NumPy | CPU |
-| 🔎 **[Basic RAG](RAG_Basic/)** | Answer questions from your own text with a local model | Ollama | CPU or GPU |
-| 🎯 **[Fine-Tuning](Finetune/)** | Adapt GPT-2 to a new dataset, then chat with it | Transformers | GPU recommended |
-| 🏗️ **[Train Your LLM](Train_Your_LLM/)** | Build a tokenizer and a GPT-style model, then train it | PyTorch | GPU recommended |
+| [Regression](Regression/) | Compare 5 models that predict a number, such as a house price | scikit-learn | CPU |
+| [Classification](Classification/) | Compare 4 models that predict a category, such as heart disease | scikit-learn | CPU |
+| [Neural Network From Scratch](Neural_Network_From_Scratch/) | Write backpropagation and the Adam optimizer by hand | NumPy | CPU |
+| [Basic RAG](RAG_Basic/) | Answer questions from your own text with a local model | Ollama | CPU or GPU |
+| [Fine-Tuning](Finetune/) | Adapt GPT-2 to a new dataset, then chat with it | Transformers | GPU recommended |
+| [Train Your LLM](Train_Your_LLM/) | Build a tokenizer and a GPT-style model, then train it | PyTorch | GPU recommended |
 
-## ⚡ Quick start
+## Documentation
+
+For an in-depth breakdown of how the code works, architecture details, model configurations, and inputs/outputs for all projects, see [docs/GUIDE.md](docs/GUIDE.md).
+
+## Quick start
 
 Get the code:
 
@@ -39,7 +43,9 @@ git clone https://github.com/Debkumar-Baksi/PROJECT_PROMETHEUS.git
 cd PROJECT_PROMETHEUS
 ```
 
-New here? Start with the neural network. It needs no GPU, no account and no dataset download:
+### Neural Network From Scratch
+
+Requires no GPU, external accounts, or dataset downloads:
 
 ```bash
 cd Neural_Network_From_Scratch
@@ -47,9 +53,7 @@ pip install -r requirements.txt
 python neural_network.py
 ```
 
-<details>
-<summary><b>📈 Regression</b></summary>
-<br>
+### Regression
 
 ```bash
 cd Regression
@@ -57,13 +61,9 @@ pip install pandas numpy scikit-learn matplotlib seaborn
 python Regression.py
 ```
 
-When asked, enter `Housing.csv` as the file and `price` as the target column.
+When prompted, enter `Housing.csv` as the file path and `price` as the target column.
 
-</details>
-
-<details>
-<summary><b>🩺 Classification</b></summary>
-<br>
+### Classification
 
 ```bash
 cd Classification
@@ -71,15 +71,11 @@ pip install pandas numpy scikit-learn matplotlib seaborn
 python classification.py
 ```
 
-When asked, enter `Heart_Disease_Prediction.csv` as the file and `Heart Disease` as the target column.
+When prompted, enter `Heart_Disease_Prediction.csv` as the file path and `Heart Disease` as the target column.
 
-</details>
+### Basic RAG
 
-<details>
-<summary><b>🔎 Basic RAG</b></summary>
-<br>
-
-Needs Python 3.12 or newer, and [Ollama](https://ollama.com) installed and running.
+Requires Python 3.12 or newer and [Ollama](https://ollama.com) running:
 
 ```bash
 cd RAG_Basic
@@ -89,13 +85,9 @@ ollama pull ibm/granite3.1-moe:1b
 python rag.py
 ```
 
-The sample data is a list of cat facts. Replace `data.txt` with your own text, one fact per line.
+The sample data is stored in `data.txt`. Replace it with your own text, one fact per line.
 
-</details>
-
-<details>
-<summary><b>🎯 Fine-Tuning</b></summary>
-<br>
+### Fine-Tuning
 
 ```bash
 cd Finetune
@@ -103,13 +95,9 @@ pip install torch transformers datasets accelerate
 python finetune.py
 ```
 
-The model and dataset are set near the top of `finetune.py`. Type `exit` to leave the chat.
+The base model and dataset are defined near the top of `finetune.py`. Enter `exit` in the chat prompt to quit.
 
-</details>
-
-<details>
-<summary><b>🏗️ Train Your LLM</b></summary>
-<br>
+### Train Your LLM
 
 ```bash
 cd Train_Your_LLM
@@ -117,13 +105,11 @@ pip install notebook torch numpy transformers datasets tokenizers wandb tqdm mat
 jupyter notebook llm.ipynb
 ```
 
-Run the cells from top to bottom. The notebook logs to [Weights & Biases](https://wandb.ai). To run it without an account, set the environment variable `WANDB_MODE=offline` before you start Jupyter.
+Run the notebook cells sequentially. The notebook logs to [Weights & Biases](https://wandb.ai). To run offline without an account, set `WANDB_MODE=offline` before starting Jupyter.
 
-</details>
+## Results
 
-## 📊 Results
-
-These come from the runs saved in this repository.
+Results from repository runs:
 
 | Project | Result |
 |:--|:--|
@@ -143,7 +129,47 @@ These come from the runs saved in this repository.
 > [!NOTE]
 > These are learning projects. The heart disease model is not medical advice, and the language model is far too small to be a useful assistant.
 
-## 🧭 Learning path
+## Project layout
+
+```text
+PROJECT_PROMETHEUS/
+├── assets/
+│   └── banner.svg
+├── Classification/
+│   ├── Heart_Disease_Prediction.csv
+│   ├── README.md
+│   ├── best_classification_model_LogisticRegression.pkl
+│   ├── classification.py
+│   └── classification_plots/
+├── Finetune/
+│   ├── README.md
+│   └── finetune.py
+├── Neural_Network_From_Scratch/
+│   ├── README.md
+│   ├── digits_model.npz
+│   ├── neural_network.py
+│   ├── requirements.txt
+│   └── neural_network_plots/
+├── RAG_Basic/
+│   ├── data.txt
+│   └── rag.py
+├── Regression/
+│   ├── Housing.csv
+│   ├── README.md
+│   ├── best_regression_model_GradientBoosting.pkl
+│   ├── Regression.py
+│   └── regression_plots/
+├── Train_Your_LLM/
+│   ├── README.md
+│   └── llm.ipynb
+├── tokenizer/
+│   ├── merges.txt
+│   ├── tokenizer.json
+│   └── vocab.json
+└── LICENSE
+```
+
+## Learning path
 
 ```mermaid
 flowchart LR
@@ -154,27 +180,27 @@ flowchart LR
     E --> F[Basic RAG]
 ```
 
-Follow it in order, or jump to whatever interests you. No project depends on another.
+Projects are standalone and can be completed in any order.
 
-## 🤝 Contributing
+## Contributing
 
-Contributions of every size are welcome: code, documentation, bug reports, tutorials and ideas.
+Contributions are welcome: code, documentation, bug reports, tutorials, and ideas.
 
 1. Fork the repository.
 2. Create a branch: `git checkout -b my-change`
 3. Make your changes.
 4. Open a pull request.
 
-**Adding a project?** Give it its own folder with a README, list what it needs to run, and only report results from real runs.
+When adding a project, include a standalone directory, a README with dependency instructions, and real run metrics.
 
-Found a bug or have an idea? [Open an issue](https://github.com/Debkumar-Baksi/PROJECT_PROMETHEUS/issues).
+To report a bug or suggest an idea, [open an issue](https://github.com/Debkumar-Baksi/PROJECT_PROMETHEUS/issues).
 
-## 💡 Principles
+## Principles
 
-- **Open by default.** Code, experiments and results are public.
-- **Learn by building.** The best way to understand AI is to build it.
-- **Reproducible.** Others should be able to run it and check the claims.
-- **Accessible.** You don't need a PhD or a data center to start.
+- **Open by default.** Code, experiments, and results are public.
+- **Learn by building.** Direct implementation for conceptual understanding.
+- **Reproducible.** Claims can be verified locally.
+- **Accessible.** Designed to run on accessible hardware without enterprise infrastructure.
 
 <details>
 <summary><b>Why "Prometheus"?</b></summary>
@@ -184,13 +210,6 @@ In Greek mythology, Prometheus stole fire from the gods and gave it to humanity.
 
 </details>
 
-## 📄 License
+## License
 
 Released under the [MIT License](LICENSE).
-
-<div align="center">
-<br>
-
-**If this helped you learn something, consider giving it a ⭐**
-
-</div>
